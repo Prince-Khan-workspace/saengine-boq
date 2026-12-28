@@ -42,7 +42,7 @@ from xml.etree import ElementTree as ET
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from saengine.boq.costing import Match, conversion
+from saengine.library.costing import Match, conversion
 
 SCHEMA = "saengine.constructionSchedule/1"
 PRODUCTIVITY_SCHEMA = "saengine.productivity/1"
@@ -51,7 +51,7 @@ PRODUCTIVITY_FILE = "10 BOQ/productivity.json"
 
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
-#: The element kinds of the substructure (the bill's kinds; see saengine.boq.costing).
+#: The element kinds of the substructure (the bill's kinds; see saengine.library.costing).
 FOUNDATION_KINDS = {"footing", "pileCap", "raft", "tieBeam", "blinding"}
 VERTICAL_KINDS = {"column", "wall", "brace"}
 

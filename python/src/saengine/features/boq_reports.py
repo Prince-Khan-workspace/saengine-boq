@@ -179,7 +179,7 @@ def carbon_report(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]
             )
         ],
         notes=[
-            "Computed via saengine.boq.costing.carbon_of using cement, steel, and rebar factors."
+            "Computed via saengine.library.costing.carbon_of using cement, steel, and rebar factors."
         ],
     )
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from saengine.boq.costing import (
+from saengine.library.costing import (
     CFT,
     SQFT,
     CarbonFactors,
@@ -18,7 +18,7 @@ from saengine.boq.costing import (
     parse_carbon,
     parse_rates,
 )
-from saengine.boq.quantities import SAND_DENSITY
+from saengine.library.quantity_rules import SAND_DENSITY
 
 
 def _item(code, group, quantity, unit, *, kind=None, diameter=None, breakdown=None, **extra):
@@ -205,8 +205,8 @@ def test_rates_editor_checks_and_units() -> None:
     import json
     import re
 
-    from saengine.boq.costing import UNITS, sample_rates_text
     from saengine.library.check import check_library
+    from saengine.library.costing import UNITS, sample_rates_text
 
     assert check_library("rates", sample_rates_text()) == []
     data = json.loads(sample_rates_text())

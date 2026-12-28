@@ -26,7 +26,7 @@ import { JsonObject, JsonValue, SchemaForm } from '../../saengineLibrary/browser
 
 const RATES_SCHEMA_ID = 'saengine.rates/1';
 const CARBON_SCHEMA_ID = 'saengine.carbon/1';
-/** The units a rate may be quoted in (`saengine.boq.costing.UNITS`). */
+/** The units a rate may be quoted in (`saengine.library.costing.UNITS`). */
 export const RATE_UNITS: readonly string[] = ['m3', 'cum', 'cft', 'm2', 'sqm', 'sft', 'm', 'rm', 'rft', 'kg', 't', 'quintal', 'nr', 'each', 'bag', 'l'];
 
 /**
@@ -34,7 +34,7 @@ export const RATE_UNITS: readonly string[] = ['m3', 'cum', 'cft', 'm2', 'sqm', '
  * (`10 BOQ/carbon-factors.json`) of the bill of quantities as a form, in the shared editor frame
  * (as the report templates): the schedule's name, currency and edition, its chapters and its
  * items (item number, description, unit, rate and the bill items each prices), or the carbon
- * factors with their sources. The Python models (`saengine.boq.costing`) check it as it is typed.
+ * factors with their sources. The Python models (`saengine.library.costing`) check it as it is typed.
  */
 export class RatesEditor extends JsonDocumentEditor {
 

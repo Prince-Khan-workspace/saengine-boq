@@ -22,7 +22,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from saengine.boq.costing import PARTS, CarbonFactors, RateSchedule, cost_bill
+from saengine.library.costing import PARTS, CarbonFactors, RateSchedule, cost_bill
 
 QUANTITY = "#,##0.000"
 MONEY = "#,##0.00"
@@ -309,8 +309,13 @@ def write_boq_xlsx_texts(
 ) -> dict[str, Any]:
     """``write_boq_xlsx`` of the project files' texts (the shipped sample rates and factors when
     not given): ``{"path", ...}``, or ``{"problems"}``."""
-    from saengine.boq.costing import CARBON_FILE, RATES_FILE, parse_carbon, parse_rates
-    from saengine.pipeline.run_all import parse_boq
+    from saengine.library.costing import (
+        CARBON_FILE,
+        RATES_FILE,
+        parse_boq,
+        parse_carbon,
+        parse_rates,
+    )
 
     bill = parse_boq(boq_text)
     if bill is None:
@@ -329,7 +334,7 @@ def write_boq_xlsx_texts(
         return {"problems": problems}
     sample = not (rates_text and rates_text.strip())
     if sample:
-        from saengine.boq.costing import sample_rates_apply
+        from saengine.library.costing import sample_rates_apply
 
         if not sample_rates_apply():
             rates = None  # W4A-18: no rates for this pack: the bill unpriced, not in BDT

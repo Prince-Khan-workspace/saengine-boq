@@ -12,7 +12,7 @@ import { IFileService } from '../../../../platform/files/common/files.js';
 import { ISaengineProject, partById } from '../../../services/saengineProject/common/saengineProject.js';
 
 /**
- * The cost and embodied carbon of the bill (`saengine.boq.costing`): the schedule of rates and
+ * The cost and embodied carbon of the bill (`saengine.library.costing`): the schedule of rates and
  * the carbon factors are files of the project beside `boq.json`, made from the shipped sample
  * (made-up example rates) and factors (public sources, cited per factor) when first edited.
  */
@@ -40,7 +40,7 @@ export interface IBoqCostLine {
 	readonly rateDescription?: string | null;
 	readonly rateUnit?: string | null;
 	readonly rate?: number | null;
-	/** Units of the rate per unit of the bill item (saengine.boq.costing.conversion). */
+	/** Units of the rate per unit of the bill item (saengine.library.costing.conversion). */
 	readonly conversion?: number | null;
 	readonly amount?: number | null;
 	readonly status: 'priced' | 'not rated' | 'no rate item' | 'unit mismatch';

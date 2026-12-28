@@ -12,15 +12,13 @@ from saengine.boq.quantities import (
     BRICKWORK_WET_MORTAR,
     CEMENT_BAG,
     CEMENT_DENSITY,
-    CFT,
     DRY_VOLUME_CONCRETE,
     DRY_VOLUME_MORTAR,
-    SAND_DENSITY,
-    STONE_DENSITY,
     _Measure,
     compute_boq,
 )
 from saengine.library.materials import DesignMix, NominalMix
+from saengine.library.quantity_rules import CFT, SAND_DENSITY, STONE_DENSITY
 
 SAMPLE = Path(__file__).resolve().parents[2] / "workbench/resources/saengine/samples/Sample Frame"
 
