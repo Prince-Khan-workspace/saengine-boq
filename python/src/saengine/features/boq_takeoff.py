@@ -6,7 +6,6 @@ import math
 from typing import Any
 
 from saengine.boq import takeoff as tk
-from saengine.boq.quantities import GROUPS
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -24,6 +23,7 @@ from saengine.features.boq_common import (
     require_bill,
     save_export,
 )
+from saengine.library.quantity_rules import GROUPS
 
 
 @feature(

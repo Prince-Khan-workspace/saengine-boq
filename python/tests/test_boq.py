@@ -8,11 +8,12 @@ import math
 import pytest
 
 from saengine.boq import BillOfQuantities, compute_boq, compute_boq_text
-from saengine.boq.quantities import BoqSource, bar_length, bar_mass, bill_of_quantities
+from saengine.boq.quantities import BoqSource, bill_of_quantities
 from saengine.library import FloorPlan, default_floor_plan, default_material_library
 from saengine.library.bim import BuildingModel, generate, generate_from_structure, source_stamp
 from saengine.library.materials import MaterialLibrary
 from saengine.library.objects import ObjectLibrary
+from saengine.library.quantity_rules import bar_length, bar_mass
 from saengine.library.structure import StructuralModel, default_structural_model
 
 LINEAR = {"material": "B420DWR", "cover": 40}
@@ -207,8 +208,8 @@ def test_the_bill_takes_the_detailed_bars() -> None:
     """A quantity lives in one place: the bill's bars of the detailed elements are the bars of
     the bar bending schedule (count x cutting length per mark, with the laps, hooks and stirrup
     zones), so the two agree per bar size to the bill's rounding (0.001 kg per entry)."""
-    from saengine.drawings.bbs import bar_schedule
-    from saengine.drawings.detailing import detailing_model
+    from saengine.design.bbs import bar_schedule
+    from saengine.design.detailing import detailing_model
 
     bim = dump(generate(PLAN, "s"))
     boq = bill(bim)

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from saengine.boq.quantities import compute_boq
+from saengine.codes.report_clauses import in_force
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -23,7 +24,6 @@ from saengine.features.boq_common import (
     safe_json,
     save_export,
 )
-from saengine.report.clauses import in_force
 
 
 @feature(
@@ -358,7 +358,7 @@ def unit_mismatch(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]
             )
         ],
         notes=[
-            "Uses saengine.boq.costing.conversion across m3/cft, m2/sft, m/rft, and kg/t/quintal."
+            "Uses saengine.library.costing.conversion across m3/cft, m2/sft, m/rft, and kg/t/quintal."
         ],
     )
 

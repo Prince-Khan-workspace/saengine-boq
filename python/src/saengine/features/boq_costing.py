@@ -5,7 +5,6 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from saengine.boq.costing import PARTS, cost_bill
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -21,6 +20,7 @@ from saengine.features.boq_common import (
     price_project_bill,
     require_bill,
 )
+from saengine.library.costing import PARTS, cost_bill
 
 
 @feature(
@@ -783,7 +783,7 @@ def tender_breakdown(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, A
                 rows,
             )
         ],
-        notes=["Partitions bill items using element-kind rules from saengine.boq.costing."],
+        notes=["Partitions bill items using element-kind rules from saengine.library.costing."],
     )
 
 

@@ -16,7 +16,9 @@ from saengine.boq.construction_schedule import (
     parse_productivity,
     sample_productivity_text,
 )
-from saengine.boq.costing import (
+from saengine.boq.takeoff import Takeoff
+from saengine.features import FeatureContext, FeatureInputError
+from saengine.library.costing import (
     CarbonFactors,
     RateSchedule,
     cost_bill,
@@ -25,8 +27,6 @@ from saengine.boq.costing import (
     parse_rates,
     sample_rates_text,
 )
-from saengine.boq.takeoff import Takeoff
-from saengine.features import FeatureContext, FeatureInputError
 
 
 def require_root(ctx: FeatureContext, purpose: str = "this feature") -> Path:
@@ -128,7 +128,7 @@ def save_export(ctx: FeatureContext, filename: str, content: str | bytes) -> Pat
 def price_project_bill(
     ctx: FeatureContext,
 ) -> tuple[dict[str, Any], RateSchedule, CarbonFactors, Any]:
-    """Load and price the project bill using ``saengine.boq.costing.cost_bill``."""
+    """Load and price the project bill using ``saengine.library.costing.cost_bill``."""
     bill = require_bill(ctx)
     rates, _ = load_rates(ctx)
     carbon, _ = load_carbon(ctx)

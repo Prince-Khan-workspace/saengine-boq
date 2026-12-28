@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from saengine.boq.quantities import GROUPS, KINDS, compute_boq
+from saengine.boq.quantities import KINDS, compute_boq
+from saengine.codes.report_clauses import in_force
 from saengine.features import (
     FeatureContext,
     FeatureInputError,
@@ -26,7 +27,7 @@ from saengine.features.boq_common import (
     safe_json,
     save_export,
 )
-from saengine.report.clauses import in_force
+from saengine.library.quantity_rules import GROUPS
 
 
 @feature(
@@ -141,7 +142,7 @@ def item_codes(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]:
             )
         ],
         notes=[
-            "Group prefixes follow saengine.boq.quantities.GROUPS (E, C, M, A, R, F, S, P, MT)."
+            "Group prefixes follow saengine.library.quantity_rules.GROUPS (E, C, M, A, R, F, S, P, MT)."
         ],
     )
 
@@ -585,7 +586,7 @@ def subtotal_rows(ctx: FeatureContext, values: dict[str, Any]) -> dict[str, Any]
                 rows + part_rows,
             )
         ],
-        notes=["Priced via saengine.boq.costing.cost_bill."],
+        notes=["Priced via saengine.library.costing.cost_bill."],
     )
 
 
