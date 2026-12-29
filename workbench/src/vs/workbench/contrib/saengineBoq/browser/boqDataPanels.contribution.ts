@@ -9,6 +9,7 @@ import { localize, localize2 } from '../../../../nls.js';
 import { Action2, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
+import { ownsPart, thisProgram } from '../../../../platform/saengine/common/program.js';
 import { IEditorService } from '../../../services/editor/common/editorService.js';
 import { openEngineDataPanel } from '../../saengineProject/browser/engineDataPanelInput.js';
 import { DataPanelRow, IDataPanelAction, IEngineDataPanelDescriptor, registerEngineDataPanel } from '../../saengineProject/browser/engineDataPanelRegistry.js';
@@ -420,70 +421,73 @@ registerBoqPanel({
 	},
 });
 
-registerBoqPanel({
-	id: 'saengine.boq.costOptimise',
-	title: localize('u6d.boq.opt.title', "Value Engineering Cost Optimisation"),
-	part: 'boq',
-	icon: Codicon.sparkle,
-	autoRun: false,
-	runLabel: localize('u6d.boq.opt.run', "Optimise Member Costs"),
-	help: localize('u6d.boq.opt.help', "Evaluates candidate sections and grades from 03 Materials to find the lowest-cost code-passing section per member group (requires prior FEM results)."),
-	fields: [
-		{ key: 'limit', label: localize('u6d.boq.opt.lim', "Max Utilisation Limit"), type: 'number', defaultValue: 1.0, min: 0.5, max: 1.2, step: '0.05' },
-	],
-	run: async (ctx, values) => {
-		const root = ctx.project!.root;
-		const outDir = joinPath(root, '08 FEM', 'model.results').fsPath;
-		const projectPath = joinPath(root, '08 FEM', 'model.osmodel').fsPath;
-		let ratesText: string | undefined;
-		try {
-			ratesText = (await ctx.fileService.readFile(joinPath(root, '10 BOQ', 'rates.json'))).value.toString();
-		} catch {
-			ratesText = undefined;
-		}
-		const raw = asBag(await ctx.engineRequest('office/optimise', {
-			outDir,
-			projectPath,
-			...(ratesText ? { ratesText } : {}),
-			options: { limit: Number(values.limit) || 1.0 },
-		}));
-		const groups = asArray(raw.groups).map(asBag).map(g => ({
-			type: str(g.type),
-			kind: str(g.kind),
-			members: formatScalar(g.members),
-			lengthM: num(g.length) ?? 0,
-			currentCost: num(asBag(g.current).cost) ?? '–',
-			bestCost: num(asBag(g.best).cost) ?? '–',
-			delta: num(g.delta) ?? '–',
-			status: str(g.status, '–'),
-		}));
-		const tot = asBag(raw.total);
-		return {
-			metrics: [
-				{ label: localize('u6d.boq.opt.mCur', "Current Cost"), value: formatScalar(tot.current) },
-				{ label: localize('u6d.boq.opt.mBest', "Optimised Cost"), value: formatScalar(tot.best) },
-				{ label: localize('u6d.boq.opt.mSave', "Savings"), value: formatScalar(tot.delta) },
-			],
-			tables: [{
-				id: 'optimisation',
-				title: localize('u6d.boq.opt.tab', "Cost-Optimised Member Groups"),
-				columns: [
-					{ key: 'type', title: localize('u6d.boq.opt.colType', "Object Type") },
-					{ key: 'kind', title: localize('u6d.boq.opt.colKind', "Kind") },
-					{ key: 'members', title: localize('u6d.boq.opt.colMem', "Members") },
-					{ key: 'lengthM', title: localize('u6d.boq.opt.colLen', "Length [m]"), type: 'number', align: 'right' },
-					{ key: 'currentCost', title: localize('u6d.boq.opt.colCur', "Current"), type: 'number', align: 'right' },
-					{ key: 'bestCost', title: localize('u6d.boq.opt.colBest', "Best"), type: 'number', align: 'right' },
-					{ key: 'delta', title: localize('u6d.boq.opt.colDelta', "Delta"), type: 'number', align: 'right' },
-					{ key: 'status', title: localize('u6d.boq.opt.colStat', "Status"), type: 'status' },
+// It checks the sections again, which only an engine with the design of 08 FEM can.
+if (ownsPart(thisProgram, 'fem')) {
+	registerBoqPanel({
+		id: 'saengine.boq.costOptimise',
+		title: localize('u6d.boq.opt.title', "Value Engineering Cost Optimisation"),
+		part: 'boq',
+		icon: Codicon.sparkle,
+		autoRun: false,
+		runLabel: localize('u6d.boq.opt.run', "Optimise Member Costs"),
+		help: localize('u6d.boq.opt.help', "Evaluates candidate sections and grades from 03 Materials to find the lowest-cost code-passing section per member group (requires prior FEM results)."),
+		fields: [
+			{ key: 'limit', label: localize('u6d.boq.opt.lim', "Max Utilisation Limit"), type: 'number', defaultValue: 1.0, min: 0.5, max: 1.2, step: '0.05' },
+		],
+		run: async (ctx, values) => {
+			const root = ctx.project!.root;
+			const outDir = joinPath(root, '08 FEM', 'model.results').fsPath;
+			const projectPath = joinPath(root, '08 FEM', 'model.osmodel').fsPath;
+			let ratesText: string | undefined;
+			try {
+				ratesText = (await ctx.fileService.readFile(joinPath(root, '10 BOQ', 'rates.json'))).value.toString();
+			} catch {
+				ratesText = undefined;
+			}
+			const raw = asBag(await ctx.engineRequest('office/optimise', {
+				outDir,
+				projectPath,
+				...(ratesText ? { ratesText } : {}),
+				options: { limit: Number(values.limit) || 1.0 },
+			}));
+			const groups = asArray(raw.groups).map(asBag).map(g => ({
+				type: str(g.type),
+				kind: str(g.kind),
+				members: formatScalar(g.members),
+				lengthM: num(g.length) ?? 0,
+				currentCost: num(asBag(g.current).cost) ?? '–',
+				bestCost: num(asBag(g.best).cost) ?? '–',
+				delta: num(g.delta) ?? '–',
+				status: str(g.status, '–'),
+			}));
+			const tot = asBag(raw.total);
+			return {
+				metrics: [
+					{ label: localize('u6d.boq.opt.mCur', "Current Cost"), value: formatScalar(tot.current) },
+					{ label: localize('u6d.boq.opt.mBest', "Optimised Cost"), value: formatScalar(tot.best) },
+					{ label: localize('u6d.boq.opt.mSave', "Savings"), value: formatScalar(tot.delta) },
 				],
-				rows: groups,
-			}],
-			notes: asStrings(raw.notes),
-			problems: asStrings(raw.problems),
-		};
-	},
-});
+				tables: [{
+					id: 'optimisation',
+					title: localize('u6d.boq.opt.tab', "Cost-Optimised Member Groups"),
+					columns: [
+						{ key: 'type', title: localize('u6d.boq.opt.colType', "Object Type") },
+						{ key: 'kind', title: localize('u6d.boq.opt.colKind', "Kind") },
+						{ key: 'members', title: localize('u6d.boq.opt.colMem', "Members") },
+						{ key: 'lengthM', title: localize('u6d.boq.opt.colLen', "Length [m]"), type: 'number', align: 'right' },
+						{ key: 'currentCost', title: localize('u6d.boq.opt.colCur', "Current"), type: 'number', align: 'right' },
+						{ key: 'bestCost', title: localize('u6d.boq.opt.colBest', "Best"), type: 'number', align: 'right' },
+						{ key: 'delta', title: localize('u6d.boq.opt.colDelta', "Delta"), type: 'number', align: 'right' },
+						{ key: 'status', title: localize('u6d.boq.opt.colStat', "Status"), type: 'status' },
+					],
+					rows: groups,
+				}],
+				notes: asStrings(raw.notes),
+				problems: asStrings(raw.problems),
+			};
+		},
+	});
+}
 
 registerBoqPanel({
 	id: 'saengine.boq.compareOptions',

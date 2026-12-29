@@ -34,6 +34,7 @@ import { IEditorService } from '../../../services/editor/common/editorService.js
 import { LibraryEditorInput } from '../../saengineLibrary/browser/libraryEditorInput.js';
 import { RatesEditor } from './ratesEditor.js';
 import { registerPartEditor } from '../../saengineProject/browser/projectParts.js';
+import { registerOfficeTools } from '../../saengineOffice/browser/officeTools.contribution.js';
 
 Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
 	EditorPaneDescriptor.create(BoqEditor, BoqEditor.ID, localize('boqEditorPane', "SAEngine Bill of Quantities")),
@@ -304,3 +305,5 @@ for (const [id, title, icon, run] of [
 		}
 	});
 }
+
+registerOfficeTools('schedule', 'takeoff', 'phasing');

@@ -1,0 +1,91 @@
+{
+	"id": "boq",
+	"name": "SAEngine BOQ",
+	"version": "0.1.0",
+	"product": {
+		"nameShort": "SAEngine BOQ",
+		"nameLong": "SAEngine BOQ",
+		"applicationName": "saengine-boq",
+		"dataFolderName": ".saengine-boq",
+		"sharedDataFolderName": ".saengine-boq-shared",
+		"serverApplicationName": "saengine-boq-server",
+		"serverDataFolderName": ".saengine-boq-server",
+		"tunnelApplicationName": "saengine-boq-tunnel",
+		"urlProtocol": "saengine-boq",
+		"win32MutexName": "saengine-boq",
+		"win32DirName": "SAEngine BOQ",
+		"win32NameVersion": "SAEngine BOQ",
+		"win32RegValueName": "SAEngineBOQ",
+		"win32AppUserModelId": "SAEngine.BOQ",
+		"win32ShellNameShort": "SAEngine BOQ",
+		"win32TunnelServiceMutex": "saengine-boq-tunnelservice",
+		"win32TunnelMutex": "saengine-boq-tunnel",
+		"win32x64AppId": "{{6CCA46F1-D7DD-43D3-B0FF-5E74B3F2F210}",
+		"win32arm64AppId": "{{D96265F9-FB92-4211-BD94-30FB1FC7926C}",
+		"win32x64UserAppId": "{{366B9A2A-301D-4F24-ADDB-ADE240265474}",
+		"win32arm64UserAppId": "{{6FB71B41-027E-4ED6-AB8D-ACC236C5FD8A}",
+		"darwinBundleIdentifier": "org.saengine.boq",
+		"linuxDesktopName": "org.saengine.SAEngineBOQ",
+		"linuxIconName": "saengine-boq",
+		"licenseUrl": "https://github.com/Prince-Khan-workspace/saengine-boq/blob/main/LICENSE",
+		"serverLicenseUrl": "https://github.com/Prince-Khan-workspace/saengine-boq/blob/main/LICENSE",
+		"reportIssueUrl": "https://github.com/Prince-Khan-workspace/saengine-boq/issues/new",
+		"saengineProgram": {
+			"id": "boq",
+			"name": "SAEngine BOQ",
+			"parts": ["boq"],
+			"homePart": "boq"
+		},
+		"saengineUpdate": {
+			"releasesUrl": "https://api.github.com/repos/Prince-Khan-workspace/saengine-boq/releases?per_page=20",
+			"setupName": "SAEngine-BOQ"
+		},
+		"saengineSetup": {
+			"homeUrl": "https://github.com/Prince-Khan-workspace/saengine-boq",
+			"fileTypes": false
+		}
+	},
+	"python": {
+		"project": "pyproject.toml",
+		"modules": [
+			"saengine.rpc.server",
+			"saengine.rpc.shared",
+			"saengine.rpc.programs.boq",
+			"saengine.store.service",
+			"saengine.boq.schedule",
+			"saengine.boq.workbook",
+			"saengine.boq.construction_schedule",
+			"saengine.boq.phasing",
+			"opensees_studio.core",
+			"pydantic",
+			"pygls",
+			"numpy",
+			"scipy.spatial",
+			"shapely",
+			"pyproj",
+			"sectionproperties",
+			"concreteproperties",
+			"wntr",
+			"ezdxf",
+			"openpyxl",
+			"pypdf",
+			"lazrs",
+			"pye57",
+			"dulwich"
+		]
+	},
+	"viewers": [],
+	"extensions": [
+		"configuration-editing",
+		"json",
+		"json-language-features",
+		"markdown-basics",
+		"markdown-language-features",
+		"media-preview",
+		"saengine-language-pack-bn",
+		"search-result",
+		"theme-defaults",
+		"theme-saengine",
+		"theme-seti"
+	]
+}
