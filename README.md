@@ -2,9 +2,7 @@
 
 The engineer measures a bill of quantities from the building model, foundations and services, with a breakdown by element for each item. The bill can be priced with the project's schedule of rates, given embodied carbon factors, and exported to CSV or Excel. Quantities that are not in the model can be measured from PDF drawings.
 
-> **Status: template, no code here yet.** The working app is still the single program in
-> [saengine](https://github.com/Prince-Khan-workspace/saengine) (alpha). It is being split into separate programs, and this repository is
-> where this one will live. It moves in stage 6 of the [plan](https://github.com/Prince-Khan-workspace/saengine/blob/f75a99410f8332e6855b68352e86024010f46715/docs/app-split-plan.md).
+> **Status: first export, 0.1.0.** This repository holds the code of SAEngine BOQ: its Python modules, its screens, its tests and its program definition; the history of its files comes from [saengine](https://github.com/Prince-Khan-workspace/saengine), at commit `3f2a2610d940`. Exported files are edited there and arrive here with the next export; this repository's own files are described in [AGENTS.md](AGENTS.md).
 
 ## Tabs
 
